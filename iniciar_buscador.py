@@ -24,11 +24,13 @@ if __name__ == '__main__':
                 time.sleep(1)
         else:
             raise SystemExit('El contenedor se inició, pero no responde. Revisa docker compose -f docker-compose.ia.yml logs --tail 30.')
-        with opener.open('http://127.0.0.1:8080/search?q=libros&format=json&engines=wikipedia', timeout=10) as response:
+        with opener.open('http://127.0.0.1:8080/search?q=Piranesi+Susanna+Clarke&format=json&engines=mwmbl', timeout=8) as response:
             result = json.load(response)
         if not isinstance(result.get('results'), list):
             raise SystemExit('SearXNG responde, pero la API JSON no tiene el formato esperado.')
         print('SearXNG local y API JSON disponibles: http://127.0.0.1:8080')
+        if not result['results']:
+            print('La API responde, pero la prueba bibliográfica no devolvió resultados.')
         if result.get('unresponsive_engines'):
             print('Hay motores temporalmente no disponibles; el asistente conserva las otras fuentes gratuitas.')
     except FileNotFoundError:
