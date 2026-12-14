@@ -60,6 +60,7 @@ results_per_page = 5
 
 
 def request(query: str, params: "OnlineParams") -> None:
+    params["headers"]["User-Agent"] = "LitMate/1.0 (litmateproject@gmail.com)"
     args = {
         "q": query,
         "page": params["pageno"],
